@@ -1,0 +1,818 @@
+{
+  "CNN-1D | Baseline": {
+    "binary": {
+      "precision": 0.982,
+      "recall": 0.9456,
+      "f1": 0.9635
+    },
+    "5class_macro": {
+      "precision": 0.5918,
+      "recall": 0.5829,
+      "f1": 0.5873
+    },
+    "balanced_accuracy": 0.5829,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9906,
+        "recall": 0.997,
+        "f1_score": 0.9938,
+        "accuracy": 0.997,
+        "support": 558989
+      },
+      "DoS": {
+        "precision": 0.9697,
+        "recall": 0.9429,
+        "f1_score": 0.9561,
+        "accuracy": 0.9429,
+        "support": 58120
+      },
+      "DDoS": {
+        "precision": 0.9989,
+        "recall": 0.9746,
+        "f1_score": 0.9866,
+        "accuracy": 0.9746,
+        "support": 38405
+      },
+      "Bot": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 432
+      },
+      "Web Attack": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 643
+      }
+    },
+    "attack_detection_coverage": 0.9629
+  },
+  "CNN-1D | No BN": {
+    "binary": {
+      "precision": 0.9818,
+      "recall": 0.9035,
+      "f1": 0.941
+    },
+    "5class_macro": {
+      "precision": 0.5891,
+      "recall": 0.568,
+      "f1": 0.578
+    },
+    "balanced_accuracy": 0.568,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9834,
+        "recall": 0.9971,
+        "f1_score": 0.9902,
+        "accuracy": 0.9971,
+        "support": 558989
+      },
+      "DoS": {
+        "precision": 0.9727,
+        "recall": 0.8738,
+        "f1_score": 0.9206,
+        "accuracy": 0.8738,
+        "support": 58120
+      },
+      "DDoS": {
+        "precision": 0.9895,
+        "recall": 0.9689,
+        "f1_score": 0.9791,
+        "accuracy": 0.9689,
+        "support": 38405
+      },
+      "Bot": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 432
+      },
+      "Web Attack": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 643
+      }
+    },
+    "attack_detection_coverage": 0.9203
+  },
+  "CNN-1D | 2 Conv": {
+    "binary": {
+      "precision": 0.9933,
+      "recall": 0.8581,
+      "f1": 0.9208
+    },
+    "5class_macro": {
+      "precision": 0.5902,
+      "recall": 0.5521,
+      "f1": 0.5688
+    },
+    "balanced_accuracy": 0.5521,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9758,
+        "recall": 0.999,
+        "f1_score": 0.9873,
+        "accuracy": 0.999,
+        "support": 558989
+      },
+      "DoS": {
+        "precision": 0.997,
+        "recall": 0.7959,
+        "f1_score": 0.8852,
+        "accuracy": 0.7959,
+        "support": 58120
+      },
+      "DDoS": {
+        "precision": 0.978,
+        "recall": 0.9656,
+        "f1_score": 0.9718,
+        "accuracy": 0.9656,
+        "support": 38405
+      },
+      "Bot": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 432
+      },
+      "Web Attack": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 643
+      }
+    },
+    "attack_detection_coverage": 0.8639
+  },
+  "CNN-1D | No Dropout": {
+    "binary": {
+      "precision": 0.9849,
+      "recall": 0.9433,
+      "f1": 0.9636
+    },
+    "5class_macro": {
+      "precision": 0.5926,
+      "recall": 0.5828,
+      "f1": 0.5876
+    },
+    "balanced_accuracy": 0.5829,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9902,
+        "recall": 0.9975,
+        "f1_score": 0.9938,
+        "accuracy": 0.9975,
+        "support": 558989
+      },
+      "DoS": {
+        "precision": 0.9773,
+        "recall": 0.9349,
+        "f1_score": 0.9557,
+        "accuracy": 0.9349,
+        "support": 58120
+      },
+      "DDoS": {
+        "precision": 0.9955,
+        "recall": 0.9819,
+        "f1_score": 0.9886,
+        "accuracy": 0.9819,
+        "support": 38405
+      },
+      "Bot": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 432
+      },
+      "Web Attack": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 643
+      }
+    },
+    "attack_detection_coverage": 0.9578
+  },
+  "CNN-1D | LR 0.01": {
+    "binary": {
+      "precision": 0.7648,
+      "recall": 0.8749,
+      "f1": 0.8162
+    },
+    "5class_macro": {
+      "precision": 0.5094,
+      "recall": 0.5428,
+      "f1": 0.5112
+    },
+    "balanced_accuracy": 0.5428,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9776,
+        "recall": 0.953,
+        "f1_score": 0.9652,
+        "accuracy": 0.953,
+        "support": 558989
+      },
+      "DoS": {
+        "precision": 0.9999,
+        "recall": 0.7631,
+        "f1_score": 0.8656,
+        "accuracy": 0.7631,
+        "support": 58120
+      },
+      "DDoS": {
+        "precision": 0.5695,
+        "recall": 0.9979,
+        "f1_score": 0.7251,
+        "accuracy": 0.9979,
+        "support": 38405
+      },
+      "Bot": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 432
+      },
+      "Web Attack": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 643
+      }
+    },
+    "attack_detection_coverage": 1.1439
+  },
+  "CNN-1D | LR 0.0001": {
+    "binary": {
+      "precision": 0.9845,
+      "recall": 0.9102,
+      "f1": 0.9459
+    },
+    "5class_macro": {
+      "precision": 0.5898,
+      "recall": 0.5711,
+      "f1": 0.5798
+    },
+    "balanced_accuracy": 0.5711,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9845,
+        "recall": 0.9975,
+        "f1_score": 0.991,
+        "accuracy": 0.9975,
+        "support": 558989
+      },
+      "DoS": {
+        "precision": 0.9842,
+        "recall": 0.8772,
+        "f1_score": 0.9276,
+        "accuracy": 0.8772,
+        "support": 58120
+      },
+      "DDoS": {
+        "precision": 0.9801,
+        "recall": 0.9808,
+        "f1_score": 0.9804,
+        "accuracy": 0.9808,
+        "support": 38405
+      },
+      "Bot": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 432
+      },
+      "Web Attack": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 643
+      }
+    },
+    "attack_detection_coverage": 0.9245
+  },
+  "CNN-1D | Hidden 32": {
+    "binary": {
+      "precision": 1.0,
+      "recall": 0.8065,
+      "f1": 0.8929
+    },
+    "5class_macro": {
+      "precision": 0.5935,
+      "recall": 0.5264,
+      "f1": 0.5562
+    },
+    "balanced_accuracy": 0.5264,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9673,
+        "recall": 1.0,
+        "f1_score": 0.9834,
+        "accuracy": 1.0,
+        "support": 558989
+      },
+      "DoS": {
+        "precision": 1.0,
+        "recall": 0.8133,
+        "f1_score": 0.8971,
+        "accuracy": 0.8133,
+        "support": 58120
+      },
+      "DDoS": {
+        "precision": 0.9999,
+        "recall": 0.8188,
+        "f1_score": 0.9003,
+        "accuracy": 0.8188,
+        "support": 38405
+      },
+      "Bot": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 432
+      },
+      "Web Attack": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 643
+      }
+    },
+    "attack_detection_coverage": 0.8065
+  },
+  "CNN-1D | Hidden 128": {
+    "binary": {
+      "precision": 0.9978,
+      "recall": 0.9056,
+      "f1": 0.9494
+    },
+    "5class_macro": {
+      "precision": 0.5957,
+      "recall": 0.5712,
+      "f1": 0.5825
+    },
+    "balanced_accuracy": 0.5712,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9838,
+        "recall": 0.9996,
+        "f1_score": 0.9916,
+        "accuracy": 0.9996,
+        "support": 558989
+      },
+      "DoS": {
+        "precision": 0.9992,
+        "recall": 0.8666,
+        "f1_score": 0.9282,
+        "accuracy": 0.8666,
+        "support": 58120
+      },
+      "DDoS": {
+        "precision": 0.9956,
+        "recall": 0.9897,
+        "f1_score": 0.9926,
+        "accuracy": 0.9897,
+        "support": 38405
+      },
+      "Bot": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 432
+      },
+      "Web Attack": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 643
+      }
+    },
+    "attack_detection_coverage": 0.9076
+  },
+  "LSTM | Baseline": {
+    "binary": {
+      "precision": 0.9863,
+      "recall": 0.9789,
+      "f1": 0.9826
+    },
+    "5class_macro": {
+      "precision": 0.9655,
+      "recall": 0.697,
+      "f1": 0.7302
+    },
+    "balanced_accuracy": 0.697,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9963,
+        "recall": 0.9976,
+        "f1_score": 0.997,
+        "accuracy": 0.9976,
+        "support": 558989
+      },
+      "DoS": {
+        "precision": 0.9789,
+        "recall": 0.9799,
+        "f1_score": 0.9794,
+        "accuracy": 0.9799,
+        "support": 58120
+      },
+      "DDoS": {
+        "precision": 0.9982,
+        "recall": 0.9987,
+        "f1_score": 0.9984,
+        "accuracy": 0.9987,
+        "support": 38405
+      },
+      "Bot": {
+        "precision": 0.8542,
+        "recall": 0.4745,
+        "f1_score": 0.6101,
+        "accuracy": 0.4745,
+        "support": 432
+      },
+      "Web Attack": {
+        "precision": 1.0,
+        "recall": 0.0342,
+        "f1_score": 0.0662,
+        "accuracy": 0.0342,
+        "support": 643
+      }
+    },
+    "attack_detection_coverage": 0.9925
+  },
+  "LSTM | Unidirectional": {
+    "binary": {
+      "precision": 0.9804,
+      "recall": 0.9839,
+      "f1": 0.9822
+    },
+    "5class_macro": {
+      "precision": 0.9567,
+      "recall": 0.6985,
+      "f1": 0.7282
+    },
+    "balanced_accuracy": 0.6985,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9972,
+        "recall": 0.9966,
+        "f1_score": 0.9969,
+        "accuracy": 0.9966,
+        "support": 558989
+      },
+      "DoS": {
+        "precision": 0.9715,
+        "recall": 0.9884,
+        "f1_score": 0.9799,
+        "accuracy": 0.9884,
+        "support": 58120
+      },
+      "DDoS": {
+        "precision": 0.9948,
+        "recall": 0.9986,
+        "f1_score": 0.9967,
+        "accuracy": 0.9986,
+        "support": 38405
+      },
+      "Bot": {
+        "precision": 0.82,
+        "recall": 0.4745,
+        "f1_score": 0.6012,
+        "accuracy": 0.4745,
+        "support": 432
+      },
+      "Web Attack": {
+        "precision": 1.0,
+        "recall": 0.0342,
+        "f1_score": 0.0662,
+        "accuracy": 0.0342,
+        "support": 643
+      }
+    },
+    "attack_detection_coverage": 1.0036
+  },
+  "LSTM | 1 Layer": {
+    "binary": {
+      "precision": 0.9879,
+      "recall": 0.96,
+      "f1": 0.9738
+    },
+    "5class_macro": {
+      "precision": 0.9684,
+      "recall": 0.6907,
+      "f1": 0.729
+    },
+    "balanced_accuracy": 0.6906,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9931,
+        "recall": 0.9979,
+        "f1_score": 0.9955,
+        "accuracy": 0.9979,
+        "support": 558989
+      },
+      "DoS": {
+        "precision": 0.9806,
+        "recall": 0.9577,
+        "f1_score": 0.969,
+        "accuracy": 0.9577,
+        "support": 58120
+      },
+      "DDoS": {
+        "precision": 0.9996,
+        "recall": 0.9842,
+        "f1_score": 0.9918,
+        "accuracy": 0.9842,
+        "support": 38405
+      },
+      "Bot": {
+        "precision": 0.8686,
+        "recall": 0.4745,
+        "f1_score": 0.6138,
+        "accuracy": 0.4745,
+        "support": 432
+      },
+      "Web Attack": {
+        "precision": 1.0,
+        "recall": 0.0389,
+        "f1_score": 0.0749,
+        "accuracy": 0.0389,
+        "support": 643
+      }
+    },
+    "attack_detection_coverage": 0.9718
+  },
+  "LSTM | No Dropout": {
+    "binary": {
+      "precision": 0.9958,
+      "recall": 0.9657,
+      "f1": 0.9805
+    },
+    "5class_macro": {
+      "precision": 0.9793,
+      "recall": 0.6922,
+      "f1": 0.7336
+    },
+    "balanced_accuracy": 0.6922,
+    "per_class": {
+      "Normal": {
+        "precision": 0.994,
+        "recall": 0.9993,
+        "f1_score": 0.9967,
+        "accuracy": 0.9993,
+        "support": 558989
+      },
+      "DoS": {
+        "precision": 0.9936,
+        "recall": 0.9604,
+        "f1_score": 0.9767,
+        "accuracy": 0.9604,
+        "support": 58120
+      },
+      "DDoS": {
+        "precision": 0.999,
+        "recall": 0.9947,
+        "f1_score": 0.9968,
+        "accuracy": 0.9947,
+        "support": 38405
+      },
+      "Bot": {
+        "precision": 0.9533,
+        "recall": 0.4722,
+        "f1_score": 0.6316,
+        "accuracy": 0.4722,
+        "support": 432
+      },
+      "Web Attack": {
+        "precision": 0.9565,
+        "recall": 0.0342,
+        "f1_score": 0.0661,
+        "accuracy": 0.0342,
+        "support": 643
+      }
+    },
+    "attack_detection_coverage": 0.9698
+  },
+  "LSTM | LR 0.01": {
+    "binary": {
+      "precision": 0.9739,
+      "recall": 0.9841,
+      "f1": 0.979
+    },
+    "5class_macro": {
+      "precision": 0.9391,
+      "recall": 0.7,
+      "f1": 0.7377
+    },
+    "balanced_accuracy": 0.7,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9972,
+        "recall": 0.9954,
+        "f1_score": 0.9963,
+        "accuracy": 0.9954,
+        "support": 558989
+      },
+      "DoS": {
+        "precision": 0.9644,
+        "recall": 0.9886,
+        "f1_score": 0.9764,
+        "accuracy": 0.9886,
+        "support": 58120
+      },
+      "DDoS": {
+        "precision": 0.9891,
+        "recall": 0.9986,
+        "f1_score": 0.9938,
+        "accuracy": 0.9986,
+        "support": 38405
+      },
+      "Bot": {
+        "precision": 0.8818,
+        "recall": 0.4491,
+        "f1_score": 0.5951,
+        "accuracy": 0.4491,
+        "support": 432
+      },
+      "Web Attack": {
+        "precision": 0.8627,
+        "recall": 0.0684,
+        "f1_score": 0.1268,
+        "accuracy": 0.0684,
+        "support": 643
+      }
+    },
+    "attack_detection_coverage": 1.0105
+  },
+  "LSTM | LR 0.0001": {
+    "binary": {
+      "precision": 0.9853,
+      "recall": 0.949,
+      "f1": 0.9668
+    },
+    "5class_macro": {
+      "precision": 0.5932,
+      "recall": 0.5848,
+      "f1": 0.5889
+    },
+    "balanced_accuracy": 0.5848,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9911,
+        "recall": 0.9975,
+        "f1_score": 0.9943,
+        "accuracy": 0.9975,
+        "support": 558989
+      },
+      "DoS": {
+        "precision": 0.976,
+        "recall": 0.945,
+        "f1_score": 0.9603,
+        "accuracy": 0.945,
+        "support": 58120
+      },
+      "DDoS": {
+        "precision": 0.9989,
+        "recall": 0.9813,
+        "f1_score": 0.99,
+        "accuracy": 0.9813,
+        "support": 38405
+      },
+      "Bot": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 432
+      },
+      "Web Attack": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.0,
+        "support": 643
+      }
+    },
+    "attack_detection_coverage": 0.9632
+  },
+  "LSTM | Hidden 64": {
+    "binary": {
+      "precision": 0.9857,
+      "recall": 0.9792,
+      "f1": 0.9824
+    },
+    "5class_macro": {
+      "precision": 0.9552,
+      "recall": 0.6966,
+      "f1": 0.7271
+    },
+    "balanced_accuracy": 0.6966,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9964,
+        "recall": 0.9975,
+        "f1_score": 0.9969,
+        "accuracy": 0.9975,
+        "support": 558989
+      },
+      "DoS": {
+        "precision": 0.9781,
+        "recall": 0.9806,
+        "f1_score": 0.9793,
+        "accuracy": 0.9806,
+        "support": 58120
+      },
+      "DDoS": {
+        "precision": 0.9983,
+        "recall": 0.9984,
+        "f1_score": 0.9983,
+        "accuracy": 0.9984,
+        "support": 38405
+      },
+      "Bot": {
+        "precision": 0.8031,
+        "recall": 0.4722,
+        "f1_score": 0.5948,
+        "accuracy": 0.4722,
+        "support": 432
+      },
+      "Web Attack": {
+        "precision": 1.0,
+        "recall": 0.0342,
+        "f1_score": 0.0662,
+        "accuracy": 0.0342,
+        "support": 643
+      }
+    },
+    "attack_detection_coverage": 0.9934
+  },
+  "LSTM | Hidden 256": {
+    "binary": {
+      "precision": 0.992,
+      "recall": 0.9814,
+      "f1": 0.9866
+    },
+    "5class_macro": {
+      "precision": 0.9806,
+      "recall": 0.697,
+      "f1": 0.7361
+    },
+    "balanced_accuracy": 0.697,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9968,
+        "recall": 0.9986,
+        "f1_score": 0.9977,
+        "accuracy": 0.9986,
+        "support": 558989
+      },
+      "DoS": {
+        "precision": 0.9881,
+        "recall": 0.984,
+        "f1_score": 0.986,
+        "accuracy": 0.984,
+        "support": 58120
+      },
+      "DDoS": {
+        "precision": 0.9979,
+        "recall": 0.9989,
+        "f1_score": 0.9984,
+        "accuracy": 0.9989,
+        "support": 38405
+      },
+      "Bot": {
+        "precision": 0.9619,
+        "recall": 0.4676,
+        "f1_score": 0.6293,
+        "accuracy": 0.4676,
+        "support": 432
+      },
+      "Web Attack": {
+        "precision": 0.9583,
+        "recall": 0.0358,
+        "f1_score": 0.069,
+        "accuracy": 0.0358,
+        "support": 643
+      }
+    },
+    "attack_detection_coverage": 0.9893
+  }
+}
