@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深度学习检测 - DL-NIDS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/"><i class="fa fa-shield"></i> DL-NIDS</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/">首页</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/detection">深度学习检测</a></li>
+                <li class="nav-item"><a class="nav-link" href="/experiments">实验日志</a></li>
+                <li class="nav-item"><a class="nav-link" href="/dashboard">仪表盘</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h3><i class="fa fa-brain"></i> 深度学习入侵检测</h3>
+            <hr>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- 左侧：配置面板 -->
+        <div class="col-md-4">
+            <!-- 模型选择 -->
+            <div class="card mb-3">
+                <div class="card-header"><strong><i class="fa fa-cubes"></i> 模型选择</strong></div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <select id="modelSelect" class="form-select">
+                            <option value="">-- 选择已训练模型 --</option>
+                            {% for m in models %}
+                            <option value="{{ m }}">{{ m }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button id="loadModelBtn" class="btn btn-primary btn-sm w-100">
+                        <i class="fa fa-plug"></i> 加载模型
+                    </button>
+                    <div id="modelStatus" class="mt-2"></div>
+                    <hr class="mt-3 mb-2">
+                    <small class="text-muted">演示模式（未训练模型 + 重构误差检测）：</small>
+                    <div class="btn-group w-100 mt-1">
+                        <button class="btn btn-outline-secondary btn-sm quick-model" data-type="AE">AE</button>
+                        <button class="btn btn-outline-secondary btn-sm quick-model" data-type="LSTM-AE">LSTM-AE</button>
+                        <button class="btn btn-outline-secondary btn-sm quick-model" data-type="CNN-AE">CNN-AE</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 实验信息 -->
+            <div class="card mb-3">
+                <div class="card-header"><strong><i class="fa fa-flask"></i> 实验信息</strong></div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <label class="form-label">实验名称 <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="expName" placeholder="例如：CNN1D_测试集评估_第1次">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">操作者</label>
+                        <input type="text" class="form-control" id="expOperator" placeholder="例如：admin">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">备注</label>
+                        <textarea class="form-control" id="expNotes" rows="2" placeholder="实验目的、超参数等"></textarea>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="saveToDB" checked>
+                        <label class="form-check-label" for="saveToDB">保存到实验日志</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 检测配置 -->
+            <div class="card mb-3">
+                <div class="card-header"><strong><i class="fa fa-cog"></i> 检测配置</strong></div>
+                <div class="card-body">
+                    <div class="mb-2" id="percentileGroup">
+                        <label class="form-label">异常阈值百分位 <span id="modeHint" class="text-muted small">（重构模式）</span></label>
+                        <input type="range" class="form-range" id="percentileSlider" min="80" max="99.9" step="0.1" value="95">
+                        <div class="d-flex justify-content-between">
+                            <small>80% (宽松)</small>
+                            <small id="percentileLabel">95.0%</small>
+                            <small>99.9% (严格)</small>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">上传流特征文件 (CSV)</label>
+                        <input type="file" class="form-control" id="csvFile" accept=".csv">
+                    </div>
+                    <button id="runDetectionBtn" class="btn btn-success w-100" disabled>
+                        <i class="fa fa-play"></i> 开始检测
+                    </button>
+                </div>
+            </div>
+
+            <!-- 模型信息 -->
+            <div class="card mb-3" id="modelInfoCard" style="display:none">
+                <div class="card-header"><strong><i class="fa fa-info-circle"></i> 当前模型</strong></div>
+                <div class="card-body" id="modelInfoBody"></div>
+            </div>
+        </div>
+
+        <!-- 右侧：结果面板 -->
+        <div class="col-md-8">
+            <!-- 检测概览 -->
+            <div class="row mb-3" id="resultSummary" style="display:none">
+                <div class="col-md-3">
+                    <div class="card text-center"><div class="card-body">
+                        <h6 class="text-muted">总流数</h6>
+                        <h4 id="statTotal">-</h4>
+                    </div></div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center"><div class="card-body">
+                        <h6 class="text-muted" id="statAttackLabel">攻击数</h6>
+                        <h4 id="statAttack" class="text-danger">-</h4>
+                    </div></div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center"><div class="card-body">
+                        <h6 class="text-muted" id="statConfLabel">平均置信度</h6>
+                        <h4 id="statConf">-</h4>
+                    </div></div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center"><div class="card-body">
+                        <h6 class="text-muted">耗时</h6>
+                        <h4 id="statElapsed">-</h4>
+                    </div></div>
+                </div>
+            </div>
+
+            <!-- 图表 -->
+            <div class="row mb-3" id="resultCharts" style="display:none">
+                <div class="col-md-6">
+                    <div class="card"><div class="card-header" id="chart1Title">类别分布</div>
+                        <div class="card-body"><canvas id="chart1" height="250"></canvas></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card"><div class="card-header" id="chart2Title">检测结果</div>
+                        <div class="card-body"><canvas id="chart2" height="250"></canvas></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 流列表 -->
+            <div class="card" id="flowTableCard" style="display:none">
+                <div class="card-header d-flex justify-content-between">
+                    <strong>检测结果详情</strong>
+                    <small class="text-muted" id="flowCount"></small>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive" style="max-height: 450px; overflow-y: auto;">
+                        <table class="table table-hover table-sm mb-0">
+                            <thead class="table-light sticky-top" id="flowTableHead">
+                            </thead>
+                            <tbody id="flowTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 加载中 -->
+            <div id="detectionLoading" class="text-center py-5" style="display:none">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="mt-3 text-muted" id="loadingText">模型推理中...</p>
+            </div>
+
+            <!-- 空状态 -->
+            <div id="emptyState" class="text-center py-5 text-muted">
+                <i class="fa fa-upload" style="font-size: 48px;"></i>
+                <p class="mt-3">加载模型并上传 CSV 文件后开始检测</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/socket.io-client@4.4.0/dist/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/detection.js') }}"></script>
+</body>
+</html>

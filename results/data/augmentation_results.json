@@ -1,0 +1,50 @@
+[
+  {
+    "model": "CNN-1D",
+    "augmentation": "Gaussian Noise",
+    "desc": "高斯噪声 σ=0.03",
+    "val_loss": 0.075866,
+    "val_acc": 0.9816,
+    "time_s": 183.1
+  },
+  {
+    "model": "CNN-1D",
+    "augmentation": "Mixup",
+    "desc": "Mixup α=0.2",
+    "val_loss": 0.159538,
+    "val_acc": 0.9477,
+    "time_s": 178.4
+  },
+  {
+    "model": "AE+Classifier",
+    "augmentation": "Gaussian Noise",
+    "desc": "高斯噪声 σ=0.03",
+    "val_loss": 0.483422,
+    "val_acc": 0.9745,
+    "time_s": 39.7
+  },
+  {
+    "model": "AE+Classifier",
+    "augmentation": "Mixup",
+    "desc": "Mixup α=0.2（修复：编码器全学习率）",
+    "val_loss": 1.692593,
+    "val_acc": 0.9850821744627054,
+    "time_s": 41.2
+  },
+  {
+    "model": "LSTM",
+    "augmentation": "Gaussian Noise",
+    "desc": "高斯噪声 σ=0.03",
+    "val_loss": 0.051429,
+    "val_acc": 0.9851,
+    "time_s": 192.9
+  },
+  {
+    "model": "LSTM",
+    "augmentation": "Mixup",
+    "desc": "Mixup α=0.2",
+    "val_loss": 0.039084,
+    "val_acc": 0.9879,
+    "time_s": 168.7
+  }
+]

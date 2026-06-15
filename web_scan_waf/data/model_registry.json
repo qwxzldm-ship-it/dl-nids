@@ -1,0 +1,34 @@
+{
+  "models": {
+    "cnn1d": {
+      "enabled": true,
+      "registered_at": "2026-05-30 12:41:34",
+      "file_size": 59546,
+      "model_type": "CNN-AE",
+      "num_params": 0,
+      "input_dim": 77,
+      "num_classes": 5,
+      "notes": ""
+    },
+    "ae_classifier": {
+      "enabled": true,
+      "registered_at": "2026-05-30 12:47:02",
+      "file_size": 60715,
+      "model_type": "AE",
+      "num_params": 0,
+      "input_dim": 77,
+      "num_classes": 5,
+      "notes": ""
+    },
+    "lstm": {
+      "enabled": true,
+      "registered_at": "2026-05-30 12:47:02",
+      "file_size": 2570329,
+      "model_type": "LSTM-AE",
+      "num_params": 0,
+      "input_dim": 77,
+      "num_classes": 5,
+      "notes": ""
+    }
+  }
+}

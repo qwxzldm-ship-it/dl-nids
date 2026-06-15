@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Model weights (too large, download separately)
+*.pt
+*.pth
+checkpoints/
+
+# Data files (use original CIC-IDS-2017)
+*.csv
+*.pcap
+*.pcap.gz
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Experiment outputs (generated)
+results/figures/*.png
+results/figures/*.pdf
+results/figures/*.svg
+!results/figures/.gitkeep
+
+# Logs
+*.log
+
+# Flask
+instance/
+.webassets-cache

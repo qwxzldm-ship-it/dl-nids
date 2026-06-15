@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模型管理 - DL-NIDS 管理后台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/admin/dashboard"><i class="fa fa-shield"></i> DL-NIDS 管理后台</a>
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="/admin/dashboard"><i class="fa fa-dashboard"></i> 仪表盘</a></li>
+            <li class="nav-item"><a class="nav-link" href="/admin/experiments"><i class="fa fa-flask"></i> 实验日志</a></li>
+            <li class="nav-item"><a class="nav-link active" href="/admin/models"><i class="fa fa-cubes"></i> 模型管理</a></li>
+            <li class="nav-item"><a class="nav-link" href="/admin/users"><i class="fa fa-users"></i> 用户管理</a></li>
+            <li class="nav-item"><span class="nav-link text-light"><i class="fa fa-user"></i> {{ user.username }}</span></li>
+            <li class="nav-item"><a class="nav-link text-danger" href="#" id="logoutBtn"><i class="fa fa-sign-out"></i></a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h4><i class="fa fa-cubes"></i> 模型管理 <small class="text-muted">启用/禁用的变动实时生效</small></h4>
+    <hr>
+
+    <div class="row">
+        <div class="col-md-7">
+            <div class="card mb-3">
+                <div class="card-header"><strong><i class="fa fa-database"></i> 模型列表</strong></div>
+                <div class="card-body"><div id="modelList">加载中...</div></div>
+            </div>
+            <div class="card mb-3">
+                <div class="card-header"><strong><i class="fa fa-upload"></i> 上传新模型</strong></div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <input type="file" class="form-control" id="uploadFile" accept=".pt">
+                        <button class="btn btn-primary" id="uploadBtn"><i class="fa fa-upload"></i> 上传</button>
+                    </div>
+                    <div id="uploadResult" class="mt-2"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="card">
+                <div class="card-header"><strong><i class="fa fa-info-circle"></i> 说明</strong></div>
+                <div class="card-body small">
+                    <p><span class="badge bg-success">已启用</span> 模型对普通用户可见，可用于检测。</p>
+                    <p><span class="badge bg-secondary">已禁用</span> 模型对普通用户不可见，<strong class="text-danger">实时生效</strong>。如果当前正在使用该模型检测，将无法继续。</p>
+                    <p><strong>上传要求：</strong>.pt 文件需包含 <code>config</code>、<code>weights</code>、<code>scaler</code> 字段。</p>
+                    <p><strong>实时通知：</strong>管理员操作通过 Socket.IO 实时推送到所有在线用户的浏览器。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/socket.io-client@4.4.0/dist/socket.io.min.js"></script>
+<script>
+const socket = io();
+$(function () {
+    refresh();
+    $("#logoutBtn").click(() => $.post("/api/auth/logout", () => location.href = "/login"));
+    $("#uploadBtn").click(function(){
+        const f=$("#uploadFile")[0].files[0]; if(!f) return alert("请选择文件");
+        const fd=new FormData(); fd.append("file",f);
+        $(this).prop("disabled",true);
+        $.ajax({url:"/api/admin/models/upload",type:"POST",data:fd,processData:false,contentType:false,
+            success:r=>{if(r.success){$("#uploadResult").html('<span class="badge bg-success">上传成功: '+r.name+'</span>');refresh();}else $("#uploadResult").html('<span class="badge bg-danger">'+r.error+'</span>');},
+            error:()=>$("#uploadResult").html('<span class="badge bg-danger">上传失败</span>'),
+            complete:()=>$("#uploadBtn").prop("disabled",false)});
+    });
+    socket.on("models_updated", () => refresh());
+});
+
+function refresh(){
+    $.get("/api/admin/models", r => {
+        const el=$("#modelList").empty();
+        if(!(r.models||[]).length){el.html('<p class="text-muted">暂无模型</p>');return;}
+        r.models.forEach(m => {
+            const badge=m.enabled?'<span class="badge bg-success">已启用</span>':'<span class="badge bg-secondary">已禁用</span>';
+            const cbadge='<span class="badge bg-primary">分类器</span>';
+            el.append('<div class="d-flex justify-content-between align-items-center mb-2 p-2 border rounded"><div><strong>'+m.name+'</strong> '+badge+' '+cbadge+'<br><small class="text-muted">'+m.class_name+' | '+(m.file_size/1024).toFixed(1)+'KB | '+m.input_dim+'维→'+m.num_classes+'类</small></div><div class="btn-group btn-group-sm"><button class="btn btn-sm '+(m.enabled?'btn-outline-warning':'btn-outline-success')+' toggle-btn" data-name="'+m.name+'" data-enabled="'+m.enabled+'">'+(m.enabled?'<i class="fa fa-ban"></i> 禁用':'<i class="fa fa-check"></i> 启用')+'</button><button class="btn btn-sm btn-outline-danger del-btn" data-name="'+m.name+'"><i class="fa fa-trash"></i></button></div></div>');
+        });
+        $(".toggle-btn").click(function(){
+            const n=$(this).data("name"), cur=$(this).data("enabled");
+            $.ajax({url:"/api/admin/models/"+n+"/toggle",type:"PUT",contentType:"application/json",data:JSON.stringify({enabled:!cur}),success:()=>refresh()});
+        });
+        $(".del-btn").click(function(){
+            const n=$(this).data("name");
+            if(!confirm("确定删除模型 '"+n+"'？将同时删除 .pt 文件和注册条目。")) return;
+            $.ajax({url:"/api/admin/models/"+n,type:"DELETE",success:r=>{if(r.success)refresh();else alert("删除失败: "+r.error);}});
+        });
+    });
+}
+</script>
+</body>
+</html>

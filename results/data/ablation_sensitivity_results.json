@@ -1,0 +1,132 @@
+[
+  {
+    "model": "CNN-1D",
+    "variant": "Baseline",
+    "desc": "3层卷积 + BN + Dropout 0.3 + LR 0.001 + Hidden 64",
+    "type": "baseline",
+    "val_loss": 0.09533,
+    "val_acc": 0.9681,
+    "time_s": null,
+    "time": 925.2
+  },
+  {
+    "model": "CNN-1D",
+    "variant": "LR 0.01",
+    "desc": "学习率 0.001→0.01",
+    "type": "sensitivity",
+    "val_loss": 0.034006,
+    "val_acc": 0.9891,
+    "time_s": null,
+    "time": 895.9
+  },
+  {
+    "model": "CNN-1D",
+    "variant": "LR 0.0001",
+    "desc": "学习率 0.001→0.0001",
+    "type": "sensitivity",
+    "val_loss": 0.049107,
+    "val_acc": 0.9817,
+    "time_s": null,
+    "time": 787.4
+  },
+  {
+    "model": "CNN-1D",
+    "variant": "Hidden 32",
+    "desc": "隐藏维度 64→32",
+    "type": "sensitivity",
+    "val_loss": 0.050563,
+    "val_acc": 0.9878,
+    "time_s": null,
+    "time": 774.9
+  },
+  {
+    "model": "CNN-1D",
+    "variant": "Hidden 128",
+    "desc": "隐藏维度 64→128",
+    "type": "sensitivity",
+    "val_loss": 0.081981,
+    "val_acc": 0.9734,
+    "time_s": null,
+    "time": 779.5
+  },
+  {
+    "model": "LSTM",
+    "variant": "Baseline",
+    "desc": "双向2层 + Dropout 0.3 + LR 0.001 + Hidden 128",
+    "type": "baseline",
+    "val_loss": 0.029638,
+    "val_acc": 0.991,
+    "time_s": null,
+    "time": 799.4
+  },
+  {
+    "model": "LSTM",
+    "variant": "Unidirectional",
+    "desc": "双向→单向",
+    "type": "ablation",
+    "val_loss": 0.016364,
+    "val_acc": 0.9941,
+    "time_s": null,
+    "time": 761.2
+  },
+  {
+    "model": "LSTM",
+    "variant": "1 Layer",
+    "desc": "LSTM层数 2→1",
+    "type": "ablation",
+    "val_loss": 0.018735,
+    "val_acc": 0.9938,
+    "time_s": null,
+    "time": 775.7
+  },
+  {
+    "model": "LSTM",
+    "variant": "No Dropout",
+    "desc": "Dropout 0.3→0",
+    "type": "ablation",
+    "val_loss": 0.013178,
+    "val_acc": 0.9954,
+    "time_s": null,
+    "time": 858.4
+  },
+  {
+    "model": "LSTM",
+    "variant": "LR 0.01",
+    "desc": "学习率 0.001→0.01",
+    "type": "sensitivity",
+    "val_loss": 0.024652,
+    "val_acc": 0.9897,
+    "time_s": null,
+    "time": 855.9
+  },
+  {
+    "model": "LSTM",
+    "variant": "LR 0.0001",
+    "desc": "学习率 0.001→0.0001",
+    "type": "sensitivity",
+    "val_loss": 0.020496,
+    "val_acc": 0.9924,
+    "time_s": null,
+    "time": 789.9
+  },
+  {
+    "model": "LSTM",
+    "variant": "Hidden 64",
+    "desc": "隐藏维度 128→64",
+    "type": "sensitivity",
+    "val_loss": 0.013466,
+    "val_acc": 0.9946,
+    "time_s": null,
+    "time": 730.8
+  },
+  {
+    "model": "LSTM",
+    "variant": "Hidden 256",
+    "desc": "隐藏维度 128→256",
+    "type": "sensitivity",
+    "val_loss": 0.01243,
+    "val_acc": 0.9963,
+    "time_s": null,
+    "time": 703.9
+  }
+]

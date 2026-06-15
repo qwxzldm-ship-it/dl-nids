@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模型管理 - DL-NIDS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/"><i class="fa fa-shield"></i> DL-NIDS</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="/detection">深度学习检测</a></li>
+                <li class="nav-item"><a class="nav-link" href="/experiments">实验日志</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/models">模型管理</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h3><i class="fa fa-cubes"></i> 模型管理</h3>
+    <hr>
+
+    <div class="row">
+        <!-- 已训练模型（管理员面板） -->
+        <div class="col-md-7">
+            <div class="card mb-3">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <strong><i class="fa fa-database"></i> 已训练模型</strong>
+                    <small class="text-muted">管理员面板</small>
+                </div>
+                <div class="card-body">
+                    <div id="modelList"><p class="text-muted">加载中...</p></div>
+                </div>
+            </div>
+
+            <!-- 上传模型 -->
+            <div class="card mb-3">
+                <div class="card-header"><strong><i class="fa fa-upload"></i> 上传新模型</strong></div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <input type="file" class="form-control" id="uploadFile" accept=".pt">
+                        <button class="btn btn-primary" id="uploadBtn"><i class="fa fa-upload"></i> 上传</button>
+                    </div>
+                    <div id="uploadResult" class="mt-2"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 演示模型 -->
+        <div class="col-md-5">
+            <div class="card mb-3">
+                <div class="card-header"><strong><i class="fa fa-magic"></i> 演示模式</strong></div>
+                <div class="card-body">
+                    <p class="text-muted small">构建未训练自编码器，使用重构误差阈值进行异常检测：</p>
+                    <button class="btn btn-outline-primary btn-sm mb-2 quick-model" data-type="AE">
+                        <i class="fa fa-plus"></i> AE (77→64→16)
+                    </button>
+                    <button class="btn btn-outline-success btn-sm mb-2 quick-model" data-type="LSTM-AE">
+                        <i class="fa fa-plus"></i> LSTM-AE (hidden=256)
+                    </button>
+                    <button class="btn btn-outline-warning btn-sm quick-model" data-type="CNN-AE">
+                        <i class="fa fa-plus"></i> CNN-AE
+                    </button>
+                    <div id="buildResult" class="mt-2"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><strong><i class="fa fa-info-circle"></i> 说明</strong></div>
+                <div class="card-body">
+                    <p class="small text-muted">
+                        <strong>分类模式：</strong>CNN1D / AE+分类头 / LSTM 等训练好的模型，输出5类预测。<br>
+                        <strong>重构模式：</strong>未训练的自编码器，通过重构误差判定异常。<br>
+                        <strong>模型格式：</strong>.pt 文件需包含 <code>config</code>、<code>weights</code>、<code>scaler</code> 字段。<br>
+                        <strong>存放位置：</strong><code>web_scan_waf/models/</code>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function refreshModels() {
+        $.get("/api/admin/models", function (r) {
+            var html = "";
+            if ((r.models || []).length === 0) {
+                html = '<p class="text-muted">暂无已训练模型。将 .pt 文件放入 models/ 目录或使用上方上传。</p>';
+            } else {
+                r.models.forEach(function (m) {
+                    var enabledBadge = m.enabled
+                        ? '<span class="badge bg-success">已启用</span>'
+                        : '<span class="badge bg-secondary">已禁用</span>';
+                    var classifierBadge = m.is_classifier
+                        ? '<span class="badge bg-primary">分类器</span>'
+                        : '<span class="badge bg-warning text-dark">自编码器</span>';
+                    var sizeStr = m.file_size > 1024 * 1024
+                        ? (m.file_size / 1024 / 1024).toFixed(1) + " MB"
+                        : (m.file_size / 1024).toFixed(1) + " KB";
+                    html += '<div class="d-flex justify-content-between align-items-center mb-2 p-2 border rounded">';
+                    html += '<div><strong>' + m.name + '</strong> ' + enabledBadge + ' ' + classifierBadge;
+                    html += '<br><small class="text-muted">' + (m.class_name || m.model_type) +
+                        ' | ' + sizeStr + ' | ' + m.input_dim + '维→' + m.num_classes + '类</small></div>';
+                    html += '<div class="btn-group btn-group-sm">';
+                    html += '<button class="btn btn-sm btn-outline-primary load-btn" data-name="' + m.name + '"><i class="fa fa-plug"></i></button>';
+                    html += '<button class="btn btn-sm ' + (m.enabled ? 'btn-outline-warning' : 'btn-outline-success') +
+                        ' toggle-btn" data-name="' + m.name + '" data-enabled="' + m.enabled + '">' +
+                        (m.enabled ? '<i class="fa fa-ban"></i>' : '<i class="fa fa-check"></i>') + '</button>';
+                    html += '<button class="btn btn-sm btn-outline-danger delete-btn" data-name="' + m.name + '"><i class="fa fa-trash"></i></button>';
+                    html += '</div></div>';
+                });
+            }
+            $("#modelList").html(html);
+
+            // 绑定事件
+            $(".load-btn").click(function () {
+                var name = $(this).data("name");
+                $.post("/api/models/load", JSON.stringify({ name: name }), function (res) {
+                    if (res.success) refreshModels();
+                    else alert("加载失败: " + res.error);
+                }, "json");
+            });
+            $(".toggle-btn").click(function () {
+                var name = $(this).data("name");
+                var cur = $(this).data("enabled");
+                $.ajax({
+                    url: "/api/admin/models/" + name + "/toggle",
+                    type: "PUT",
+                    contentType: "application/json",
+                    data: JSON.stringify({ enabled: !cur }),
+                    success: function () { refreshModels(); }
+                });
+            });
+            $(".delete-btn").click(function () {
+                var name = $(this).data("name");
+                if (!confirm("确定删除模型 '" + name + "'？此操作不可撤销。")) return;
+                $.ajax({
+                    url: "/api/admin/models/" + name,
+                    type: "DELETE",
+                    success: function (res) {
+                        if (res.success) refreshModels();
+                        else alert("删除失败: " + res.error);
+                    }
+                });
+            });
+        });
+    }
+
+    // 上传模型
+    $("#uploadBtn").click(function () {
+        var file = $("#uploadFile")[0].files[0];
+        if (!file) return alert("请选择 .pt 文件");
+        var formData = new FormData();
+        formData.append("file", file);
+        $(this).prop("disabled", true);
+        $.ajax({
+            url: "/api/admin/models/upload",
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (res) {
+                if (res.success) {
+                    $("#uploadResult").html('<span class="badge bg-success">上传成功: ' + res.name + '</span>');
+                    refreshModels();
+                } else {
+                    $("#uploadResult").html('<span class="badge bg-danger">' + res.error + '</span>');
+                }
+            },
+            error: function () { $("#uploadResult").html('<span class="badge bg-danger">服务器错误</span>'); },
+            complete: function () { $("#uploadBtn").prop("disabled", false); }
+        });
+    });
+
+    // 演示模型
+    $(".quick-model").click(function () {
+        var type = $(this).data("type");
+        $(this).prop("disabled", true);
+        $.post("/api/models/build_untrained", JSON.stringify({ type: type }), function (res) {
+            if (res.success) {
+                $("#buildResult").html('<span class="badge bg-success">已构建: ' + type +
+                    ' (' + (res.info.params || 0).toLocaleString() + ' 参数, 重构模式)</span>');
+            } else {
+                $("#buildResult").html('<span class="badge bg-danger">' + res.error + '</span>');
+            }
+        }, "json").always(function () { $(".quick-model").prop("disabled", false); });
+    });
+
+    refreshModels();
+    setInterval(refreshModels, 8000);
+</script>
+</body>
+</html>

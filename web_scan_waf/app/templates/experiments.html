@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实验日志 - DL-NIDS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/"><i class="fa fa-shield"></i> DL-NIDS</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="/detection">深度学习检测</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/experiments">实验日志</a></li>
+                <li class="nav-item"><a class="nav-link" href="/dashboard">仪表盘</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h3><i class="fa fa-flask"></i> 实验日志</h3>
+            <small class="text-muted">每次检测任务的完整记录，支持搜索、筛选和对比</small>
+            <hr>
+        </div>
+    </div>
+
+    <!-- 筛选栏 -->
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <input type="text" class="form-control" id="searchInput" placeholder="搜索实验名称/备注...">
+        </div>
+        <div class="col-md-2">
+            <select class="form-select" id="modelFilter">
+                <option value="">全部模型</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <input type="text" class="form-control" id="operatorFilter" placeholder="操作者...">
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary btn-sm" id="searchBtn"><i class="fa fa-search"></i> 搜索</button>
+            <button class="btn btn-outline-secondary btn-sm" id="refreshBtn"><i class="fa fa-refresh"></i></button>
+        </div>
+        <div class="col-md-3 text-end">
+            <small class="text-muted" id="expCount"></small>
+        </div>
+    </div>
+
+    <!-- 实验列表 -->
+    <div class="card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>实验名称</th>
+                            <th>操作者</th>
+                            <th>模型</th>
+                            <th>模式</th>
+                            <th>文件</th>
+                            <th>流数</th>
+                            <th>置信度/异常率</th>
+                            <th>时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expTableBody">
+                        <tr><td colspan="10" class="text-center text-muted py-4">加载中...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 分页 -->
+    <div class="row mt-3" id="paginationRow" style="display:none">
+        <div class="col-md-12 text-center">
+            <button class="btn btn-outline-secondary btn-sm" id="prevBtn" disabled><i class="fa fa-chevron-left"></i> 上一页</button>
+            <span class="mx-3" id="pageInfo"></span>
+            <button class="btn btn-outline-secondary btn-sm" id="nextBtn"><i class="fa fa-chevron-right"></i> 下一页</button>
+        </div>
+    </div>
+</div>
+
+<!-- 详情模态框 -->
+<div class="modal fade" id="detailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="detailTitle">实验详情</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="detailBody"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger btn-sm" id="deleteBtn"><i class="fa fa-trash"></i> 删除</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/experiments.js') }}"></script>
+</body>
+</html>
